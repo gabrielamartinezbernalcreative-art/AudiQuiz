@@ -1,0 +1,546 @@
+
+<h2 class="sr-only">AudiQuiz — Plataforma inclusiva con lector de archivos en voz alta para estudiantes con discapacidad visual</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-sans)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.plat{padding:.75rem 0}
+.topbar{background:#534AB7;border-radius:14px;padding:12px 18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-bub{width:38px;height:38px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center}
+.app-name{font-size:17px;font-weight:500;color:#fff}
+.app-sub{font-size:11px;color:#AFA9EC}
+.vpills{display:flex;gap:6px}
+.vpill{display:flex;align-items:center;gap:6px;border:1.5px solid #AFA9EC;border-radius:99px;padding:6px 14px;font-size:12px;cursor:pointer;background:transparent;color:#CECBF6;font-weight:500;transition:all .15s}
+.vpill.on{background:#fff;color:#534AB7;border-color:#fff}
+.vpill:hover:not(.on){background:#3C3489;color:#fff}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.hstat{border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.hs-p{background:#EEEDFE}.hs-t{background:#E1F5EE}.hs-a{background:#FAEEDA}
+.hsi{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hsi-p{background:#534AB7;color:#fff}.hsi-t{background:#1D9E75;color:#fff}.hsi-a{background:#BA7517;color:#fff}
+.hn{font-size:24px;font-weight:500}
+.hn-p{color:#3C3489}.hn-t{color:#085041}.hn-a{color:#633806}
+.hl{font-size:11px}.hl-p{color:#534AB7}.hl-t{color:#0F6E56}.hl-a{color:#854F0B}
+.tabs-row{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{display:flex;align-items:center;gap:6px;border-radius:99px;padding:8px 16px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid transparent;transition:all .15s}
+.t-mat{background:#EEEDFE;color:#3C3489;border-color:#CECBF6}
+.t-ev{background:#E1F5EE;color:#085041;border-color:#9FE1CB}
+.t-seg{background:#FAEEDA;color:#633806;border-color:#FAC775}
+.t-ins{background:#E6F1FB;color:#0C447C;border-color:#B5D4F4}
+.tab.on.t-mat{background:#534AB7;color:#fff;border-color:#534AB7}
+.tab.on.t-ev{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.tab.on.t-seg{background:#BA7517;color:#fff;border-color:#BA7517}
+.tab.on.t-ins{background:#185FA5;color:#fff;border-color:#185FA5}
+.panel{display:none}.panel.on{display:block}
+.shead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.si{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.si-p{background:#534AB7;color:#fff}.si-t{background:#1D9E75;color:#fff}.si-a{background:#BA7517;color:#fff}.si-b{background:#185FA5;color:#fff}.si-c{background:#D85A30;color:#fff}
+.slbl{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:14px;padding:1rem 1.25rem;margin-bottom:12px}
+.cp{border-left:4px solid #534AB7;border-radius:0 14px 14px 0}
+.ct{border-left:4px solid #1D9E75;border-radius:0 14px 14px 0}
+.ca{border-left:4px solid #BA7517;border-radius:0 14px 14px 0}
+.cb{border-left:4px solid #185FA5;border-radius:0 14px 14px 0}
+.fl{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px;display:block}
+input[type=text],input[type=date],select,textarea{width:100%;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:7px 10px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
+textarea{resize:vertical;min-height:68px}
+.col2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upzone{border:2px dashed #AFA9EC;border-radius:12px;padding:1.25rem;text-align:center;background:#EEEDFE;cursor:pointer;transition:all .15s}
+.upzone:hover{background:#CECBF6;border-color:#534AB7}
+.upzone i{font-size:30px;color:#534AB7;margin-bottom:6px;display:block}
+.upzone p{font-size:13px;color:#3C3489;font-weight:500}
+.upzone small{font-size:11px;color:#534AB7}
+.pw{margin-top:8px;display:none}
+.pb{height:8px;background:#CECBF6;border-radius:99px;overflow:hidden}
+.pf{height:100%;border-radius:99px;transition:width .3s}
+.frow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:6px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.fi{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.fi-pdf{background:#FAECE7;color:#712B13}.fi-aud{background:#FAEEDA;color:#633806}.fi-doc{background:#E6F1FB;color:#0C447C}.fi-txt{background:#E1F5EE;color:#085041}
+.finfo{flex:1;min-width:0}
+.fn{font-size:13px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm{font-size:11px;color:var(--color-text-secondary)}
+.bdg{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:500;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.b-p{background:#EEEDFE;color:#3C3489}.b-t{background:#E1F5EE;color:#085041}.b-a{background:#FAEEDA;color:#633806}.b-c{background:#FAECE7;color:#712B13}.b-b{background:#E6F1FB;color:#0C447C}.b-g{background:#F1EFE8;color:#444441}.b-gr{background:#EAF3DE;color:#27500A}
+.ibtn{background:transparent;border:none;cursor:pointer;color:var(--color-text-secondary);padding:5px;border-radius:6px;font-size:16px;display:inline-flex;align-items:center;transition:all .15s}
+.ibtn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.btn1{display:inline-flex;align-items:center;gap:6px;background:#534AB7;color:#fff;border:none;border-radius:99px;padding:8px 18px;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
+.btn1:hover{background:#3C3489}
+.btn-t{background:#1D9E75}.btn-t:hover{background:#0F6E56}
+.btn2{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1.5px solid var(--color-border-secondary);border-radius:99px;padding:7px 16px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);transition:all .15s}
+.btn2:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.brow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.qcard{background:var(--color-background-secondary);border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #534AB7}
+.qn{font-size:11px;font-weight:500;color:#534AB7;margin-bottom:4px}
+.qt{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.opt{font-size:11px;padding:4px 8px;border-radius:6px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.opt.ok{background:#EAF3DE;border-color:#97C459;color:#27500A;font-weight:500}
+.scard{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;margin-bottom:8px}
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.av-p{background:#EEEDFE;color:#3C3489}.av-t{background:#E1F5EE;color:#085041}.av-a{background:#FAEEDA;color:#633806}.av-c{background:#FAECE7;color:#712B13}
+.sinfo{flex:1;min-width:0}
+.sn{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.sm{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.mbar{height:5px;background:var(--color-border-tertiary);border-radius:99px;overflow:hidden;margin-top:5px}
+.mfill{height:100%;border-radius:99px}
+.alrt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:10px;margin-bottom:10px;font-size:13px;line-height:1.5}
+.al-p{background:#EEEDFE;color:#3C3489}.al-t{background:#E1F5EE;color:#085041}.al-a{background:#FAEEDA;color:#633806}.al-b{background:#E6F1FB;color:#0C447C}.al-c{background:#FAECE7;color:#712B13}
+.alrt i{font-size:16px;flex-shrink:0;margin-top:1px}
+.step{display:flex;gap:12px;margin-bottom:14px}
+.sdot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;margin-top:1px}
+.stit{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.sdesc{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.ogrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ocard{border-radius:10px;padding:12px;display:flex;align-items:flex-start;gap:10px}
+.oc-p{background:#EEEDFE}.oc-t{background:#E1F5EE}.oc-b{background:#E6F1FB}.oc-a{background:#FAEEDA}
+.ocicon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.oci-p{background:#534AB7;color:#fff}.oci-t{background:#1D9E75;color:#fff}.oci-b{background:#185FA5;color:#fff}.oci-a{background:#BA7517;color:#fff}
+.oct{font-size:12px;font-weight:500;margin-bottom:2px}
+.oct-p{color:#3C3489}.oct-t{color:#085041}.oct-b{color:#0C447C}.oct-a{color:#633806}
+.ocd{font-size:11px;color:var(--color-text-secondary)}
+.div{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:12px 0}
+
+/* ── VISTA ESTUDIANTE ── */
+.stu-hero{background:#534AB7;border-radius:14px;padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.stu-left{display:flex;align-items:center;gap:14px}
+.stu-avbig{width:50px;height:50px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:500;color:#3C3489;flex-shrink:0}
+.stu-welcome{color:#fff;font-size:16px;font-weight:500}
+.stu-sub{color:#AFA9EC;font-size:12px;margin-top:3px}
+.hint-pill{display:flex;align-items:center;gap:6px;background:#3C3489;border-radius:99px;padding:7px 14px;font-size:11px;color:#CECBF6}
+
+/* reproductor inline */
+.reader-box{background:var(--color-background-primary);border:2px solid #534AB7;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.reader-title{font-size:13px;font-weight:500;color:#3C3489;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.reader-text{font-size:14px;color:var(--color-text-primary);line-height:1.9;padding:10px 12px;background:#EEEDFE;border-radius:10px;margin-bottom:12px;max-height:160px;overflow-y:auto}
+.word-hl{background:#534AB7;color:#fff;border-radius:3px;padding:0 2px}
+.reader-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rc-play{width:42px;height:42px;border-radius:50%;background:#534AB7;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;transition:all .15s}
+.rc-play:hover{background:#3C3489}
+.rc-play.playing{background:#1D9E75}
+.rc-info{flex:1;min-width:100px}
+.rc-label{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.rc-track{height:6px;background:#CECBF6;border-radius:99px;overflow:hidden}
+.rc-fill{height:100%;background:#534AB7;border-radius:99px;width:0%;transition:width .4s}
+.speed-row{display:flex;align-items:center;gap:5px;margin-top:6px}
+.spd{background:transparent;border:1px solid #AFA9EC;border-radius:99px;padding:3px 9px;font-size:11px;cursor:pointer;color:#3C3489;transition:all .15s}
+.spd.on{background:#534AB7;color:#fff;border-color:#534AB7}
+.rc-stop{background:transparent;border:1.5px solid #AFA9EC;border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer;color:#3C3489;display:flex;align-items:center;gap:5px;transition:all .15s}
+.rc-stop:hover{background:#FAECE7;border-color:#D85A30;color:#712B13}
+
+.mat-stu{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;margin-bottom:8px;flex-wrap:wrap}
+.listen-btn{display:flex;align-items:center;gap:6px;background:#534AB7;color:#fff;border:none;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s}
+.listen-btn:hover{background:#3C3489}
+.upload-btn{display:flex;align-items:center;gap:6px;background:transparent;border:1.5px solid #AFA9EC;border-radius:99px;padding:6px 12px;font-size:12px;cursor:pointer;color:#3C3489;transition:all .15s}
+.upload-btn:hover{background:#EEEDFE}
+.eval-stu{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:14px;padding:14px;margin-bottom:10px}
+.tema-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.eval-acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+.toast{background:#3C3489;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;align-items:center;gap:8px;display:none;margin-top:10px}
+.toast.show{display:flex}
+</style>
+
+<div class="plat">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo-row">
+    <div class="logo-bub"><i class="ti ti-ear" style="font-size:18px;color:#534AB7" aria-hidden="true"></i></div>
+    <div><div class="app-name">AudiQuiz</div><div class="app-sub">Plataforma inclusiva de aprendizaje</div></div>
+  </div>
+  <div class="vpills" role="group" aria-label="Modo de usuario">
+    <button class="vpill on" id="vp-d" onclick="vSwitch('doc')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Docente</button>
+    <button class="vpill" id="vp-s" onclick="vSwitch('stu')"><i class="ti ti-user" aria-hidden="true"></i>Estudiante</button>
+  </div>
+</div>
+
+<!-- ══════════ DOCENTE ══════════ -->
+<div id="v-doc">
+  <div class="stats3">
+    <div class="hstat hs-p"><div class="hsi hsi-p"><i class="ti ti-files" aria-hidden="true"></i></div><div><div class="hn hn-p">3</div><div class="hl hl-p">Materiales activos</div></div></div>
+    <div class="hstat hs-t"><div class="hsi hsi-t"><i class="ti ti-users" aria-hidden="true"></i></div><div><div class="hn hn-t">4</div><div class="hl hl-t">Estudiantes</div></div></div>
+    <div class="hstat hs-a"><div class="hsi hsi-a"><i class="ti ti-chart-bar" aria-hidden="true"></i></div><div><div class="hn hn-a">87%</div><div class="hl hl-a">Promedio general</div></div></div>
+  </div>
+
+  <div class="tabs-row" role="tablist">
+    <button class="tab t-mat on" role="tab" onclick="tSwitch(this,'tm')"><i class="ti ti-file-upload" aria-hidden="true"></i>Materiales</button>
+    <button class="tab t-ev" role="tab" onclick="tSwitch(this,'te')"><i class="ti ti-list-check" aria-hidden="true"></i>Evaluación</button>
+    <button class="tab t-seg" role="tab" onclick="tSwitch(this,'ts')"><i class="ti ti-chart-line" aria-hidden="true"></i>Seguimiento</button>
+    <button class="tab t-ins" role="tab" onclick="tSwitch(this,'ti')"><i class="ti ti-help-circle" aria-hidden="true"></i>Instructivo</button>
+  </div>
+
+  <!-- MATERIALES -->
+  <div id="tm" class="panel on">
+    <div class="card cp">
+      <div class="shead"><div class="si si-p"><i class="ti ti-upload" aria-hidden="true"></i></div><span class="slbl">Subir nuevo material</span></div>
+      <div class="col2" style="margin-bottom:10px">
+        <div><span class="fl">Nombre del material</span><input type="text" id="mn" placeholder="Ej: Guía ciclo del agua"></div>
+        <div><span class="fl">Área curricular</span><select id="ma"><option>Matemáticas</option><option>Ciencias naturales</option><option>Lenguaje</option><option>Ciencias sociales</option><option>Tecnología</option></select></div>
+      </div>
+      <div style="margin-bottom:10px"><span class="fl">Descripción (el lector la leerá al estudiante)</span><textarea id="md" placeholder="Ej: Aprenderás las tres etapas del ciclo del agua: evaporación, condensación y precipitación."></textarea></div>
+      <div class="upzone" onclick="doUp()" role="button" tabindex="0" aria-label="Subir archivo"><i class="ti ti-cloud-upload" aria-hidden="true"></i><p>Haz clic para subir un archivo</p><small>PDF · DOCX · TXT · MP3 — máx. 20 MB</small></div>
+      <div class="pw" id="pw"><div style="font-size:12px;color:#534AB7;margin-bottom:4px" id="pl">Subiendo...</div><div class="pb"><div class="pf" id="pf" style="width:0%;background:#534AB7"></div></div></div>
+      <div class="brow"><button class="btn2"><i class="ti ti-x" aria-hidden="true"></i>Cancelar</button><button class="btn1" onclick="addMat()"><i class="ti ti-check" aria-hidden="true"></i>Publicar material</button></div>
+    </div>
+    <div class="shead"><div class="si si-p"><i class="ti ti-files" aria-hidden="true"></i></div><span class="slbl">Materiales publicados</span></div>
+    <div id="flist">
+      <div class="frow"><div class="fi fi-pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i></div><div class="finfo"><div class="fn">Guía del ciclo del agua</div><div class="fm">Ciencias · 2,1 MB · 12 may</div></div><span class="bdg b-t">Activo</span><button class="ibtn" aria-label="Escuchar"><i class="ti ti-volume"></i></button><button class="ibtn" aria-label="Eliminar"><i class="ti ti-trash"></i></button></div>
+      <div class="frow"><div class="fi fi-aud"><i class="ti ti-music" aria-hidden="true"></i></div><div class="finfo"><div class="fn">Fracciones — audio explicativo</div><div class="fm">Matemáticas · 8,4 MB · 10 may</div></div><span class="bdg b-t">Activo</span><button class="ibtn" aria-label="Reproducir"><i class="ti ti-player-play"></i></button><button class="ibtn" aria-label="Eliminar"><i class="ti ti-trash"></i></button></div>
+      <div class="frow"><div class="fi fi-doc"><i class="ti ti-file-text" aria-hidden="true"></i></div><div class="finfo"><div class="fn">La selva amazónica — texto narrativo</div><div class="fm">Lenguaje · 340 KB · 8 may</div></div><span class="bdg b-g">Archivado</span><button class="ibtn" aria-label="Restaurar"><i class="ti ti-refresh"></i></button><button class="ibtn" aria-label="Eliminar"><i class="ti ti-trash"></i></button></div>
+    </div>
+  </div>
+
+  <!-- EVALUACIÓN -->
+  <div id="te" class="panel">
+    <div class="card ct">
+      <div class="shead"><div class="si si-t"><i class="ti ti-pencil" aria-hidden="true"></i></div><span class="slbl">Crear evaluación</span></div>
+      <div class="col2" style="margin-bottom:10px">
+        <div><span class="fl">Nombre de la evaluación</span><input type="text" placeholder="Ej: Quiz ciclo del agua"></div>
+        <div><span class="fl">Fecha de aplicación</span><input type="date"></div>
+      </div>
+      <div style="margin-bottom:10px"><span class="fl">Temáticas que se evaluarán (el estudiante las verá y escuchará)</span><textarea placeholder="— Evaporación, condensación, precipitación&#10;— Vocabulario: vapor, nube, lluvia"></textarea></div>
+      <div style="margin-bottom:10px"><span class="fl">Formato de respuesta accesible</span><select><option>Selección múltiple (4 opciones — teclado)</option><option>Verdadero o falso</option><option>Respuesta oral</option><option>Completar la frase</option></select></div>
+      <div class="alrt al-t"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Las preguntas se leerán en voz alta. El estudiante navega con Tab y responde con Enter.</span></div>
+    </div>
+    <div class="shead"><div class="si si-t"><i class="ti ti-help" aria-hidden="true"></i></div><span class="slbl">Preguntas del quiz</span></div>
+    <div id="ql">
+      <div class="qcard"><div class="qn">Pregunta 1</div><div class="qt">¿Cómo se llama el proceso en que el agua se convierte en vapor?</div><div class="ogrid"><span class="opt ok"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> A. Evaporación</span><span class="opt">B. Condensación</span><span class="opt">C. Precipitación</span><span class="opt">D. Infiltración</span></div></div>
+      <div class="qcard"><div class="qn">Pregunta 2</div><div class="qt">¿Qué forman las gotitas de agua al condensarse?</div><div class="ogrid"><span class="opt">A. Ríos</span><span class="opt ok"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> B. Nubes</span><span class="opt">C. Mares</span><span class="opt">D. Vapor</span></div></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap">
+      <button class="btn2" onclick="addQ()"><i class="ti ti-plus" aria-hidden="true"></i>Agregar pregunta</button>
+      <button class="btn1 btn-t" onclick="toast('Evaluación publicada. Los estudiantes ya pueden verla.')"><i class="ti ti-send" aria-hidden="true"></i>Publicar evaluación</button>
+    </div>
+  </div>
+
+  <!-- SEGUIMIENTO -->
+  <div id="ts" class="panel">
+    <div class="alrt al-a"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Jorge García lleva más de 5 días sin acceder. Se recomienda hacer seguimiento.</span></div>
+    <div class="shead"><div class="si si-a"><i class="ti ti-users" aria-hidden="true"></i></div><span class="slbl">Progreso por estudiante</span></div>
+    <div class="scard"><div class="av av-p">SA</div><div class="sinfo"><div class="sn">Sofía Arango</div><div class="sm">4 materiales · 2 quizzes</div><div class="mbar"><div class="mfill" style="width:95%;background:#534AB7"></div></div></div><span class="bdg b-p">95%</span></div>
+    <div class="scard"><div class="av av-t">MR</div><div class="sinfo"><div class="sn">Miguel Rodríguez</div><div class="sm">3 materiales · 1 quiz</div><div class="mbar"><div class="mfill" style="width:72%;background:#1D9E75"></div></div></div><span class="bdg b-t">72%</span></div>
+    <div class="scard"><div class="av av-a">LP</div><div class="sinfo"><div class="sn">Laura Pérez</div><div class="sm">2 materiales · en progreso</div><div class="mbar"><div class="mfill" style="width:58%;background:#BA7517"></div></div></div><span class="bdg b-a">58%</span></div>
+    <div class="scard" style="border-left:3px solid #D85A30;border-radius:0 12px 12px 0"><div class="av av-c">JG</div><div class="sinfo"><div class="sn">Jorge García</div><div class="sm">1 material · sin quizzes</div><div class="mbar"><div class="mfill" style="width:30%;background:#D85A30"></div></div></div><span class="bdg b-c">30%</span></div>
+  </div>
+
+  <!-- INSTRUCTIVO -->
+  <div id="ti" class="panel">
+    <div class="alrt al-b"><i class="ti ti-book" aria-hidden="true"></i><span>Lee este instructivo antes de publicar tu primer material. Cualquier docente puede usarlo sin conocimientos técnicos.</span></div>
+    <div class="card cb">
+      <div class="shead"><div class="si si-b"><i class="ti ti-upload" aria-hidden="true"></i></div><span class="slbl">Cómo subir un material — paso a paso</span></div>
+      <div class="step"><div class="sdot" style="background:#EEEDFE;color:#3C3489">1</div><div><div class="stit">Ve a la pestaña "Materiales"</div><div class="sdesc">Haz clic en la pestaña morada arriba. Verás el formulario y la lista de materiales publicados.</div></div></div>
+      <div class="step"><div class="sdot" style="background:#E6F1FB;color:#0C447C">2</div><div><div class="stit">Completa el nombre, área y descripción</div><div class="sdesc">La descripción es clave: el lector de pantalla la leerá al estudiante. Sé claro y usa oraciones cortas.</div></div></div>
+      <div class="step"><div class="sdot" style="background:#E1F5EE;color:#085041">3</div><div><div class="stit">Sube el archivo</div><div class="sdesc">Haz clic en la zona punteada. Espera que la barra llegue al 100%. Formatos: PDF, DOCX, TXT, MP3.</div></div></div>
+      <div class="step"><div class="sdot" style="background:#FAEEDA;color:#633806">4</div><div><div class="stit">Publica y el estudiante accede de inmediato</div><div class="sdesc">El material aparece en la vista del estudiante con su lector de texto activado. Puede subir su propio archivo también.</div></div></div>
+      <div class="step"><div class="sdot" style="background:#534AB7;color:#fff">5</div><div><div class="stit">Revisa el seguimiento</div><div class="sdesc">En la pestaña "Seguimiento" verás quién accedió, cuánto leyeron y cómo les fue en el quiz.</div></div></div>
+    </div>
+    <div class="card ct">
+      <div class="shead"><div class="si si-t"><i class="ti ti-sparkles" aria-hidden="true"></i></div><span class="slbl">Qué ocurre después de publicar</span></div>
+      <div class="ogrid2">
+        <div class="ocard oc-p"><div class="ocicon oci-p"><i class="ti ti-bell" aria-hidden="true"></i></div><div><div class="oct oct-p">El estudiante es notificado</div><div class="ocd">El lector de pantalla anuncia el nuevo material disponible.</div></div></div>
+        <div class="ocard oc-t"><div class="ocicon oci-t"><i class="ti ti-volume" aria-hidden="true"></i></div><div><div class="oct oct-t">El texto se lee en voz alta</div><div class="ocd">El estudiante abre el material y presiona "Leer en voz alta".</div></div></div>
+        <div class="ocard oc-b"><div class="ocicon oci-b"><i class="ti ti-list-check" aria-hidden="true"></i></div><div><div class="oct oct-b">Ve las temáticas del quiz</div><div class="ocd">Escucha qué temas serán evaluados antes de empezar.</div></div></div>
+        <div class="ocard oc-a"><div class="ocicon oci-a"><i class="ti ti-chart-bar" aria-hidden="true"></i></div><div><div class="oct oct-a">Tú ves el progreso</div><div class="ocd">En "Seguimiento" verás resultados y tiempo dedicado.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ESTUDIANTE ══════════ -->
+<div id="v-stu" style="display:none">
+  <div class="stu-hero">
+    <div class="stu-left">
+      <div class="stu-avbig">SA</div>
+      <div><div class="stu-welcome">Hola, Sofía</div><div class="stu-sub">2 materiales nuevos · 1 evaluación próxima</div></div>
+    </div>
+    <div class="hint-pill"><i class="ti ti-keyboard" aria-hidden="true"></i>Tab para navegar · Enter para seleccionar</div>
+  </div>
+
+  <!-- LECTOR ACTIVO -->
+  <div id="reader-box" class="reader-box" style="display:none" aria-live="polite" aria-label="Lector de texto en voz alta">
+    <div class="reader-title"><i class="ti ti-volume" style="color:#534AB7;font-size:16px" aria-hidden="true"></i><span id="reader-title-txt">Leyendo material...</span></div>
+    <div class="reader-text" id="reader-text-body" aria-live="polite"></div>
+    <div class="reader-controls">
+      <button class="rc-play" id="rc-play-btn" onclick="togglePlay()" aria-label="Reproducir o pausar lectura">
+        <i class="ti ti-player-play" id="rc-icon" aria-hidden="true"></i>
+      </button>
+      <div class="rc-info">
+        <div class="rc-label" id="rc-word-lbl">Presiona reproducir para comenzar</div>
+        <div class="rc-track"><div class="rc-fill" id="rc-fill"></div></div>
+        <div class="speed-row">
+          <span style="font-size:11px;color:var(--color-text-secondary)">Velocidad:</span>
+          <button class="spd" onclick="setSpd(0.75,this)">Lenta</button>
+          <button class="spd on" onclick="setSpd(1,this)">Normal</button>
+          <button class="spd" onclick="setSpd(1.4,this)">Rápida</button>
+          <button class="spd" onclick="setSpd(1.8,this)">Muy rápida</button>
+        </div>
+      </div>
+      <button class="rc-stop" onclick="stopReader()" aria-label="Cerrar lector"><i class="ti ti-x" aria-hidden="true"></i>Cerrar</button>
+    </div>
+  </div>
+
+  <!-- SUBIR PROPIO ARCHIVO -->
+  <div class="shead" style="margin-top:4px"><div class="si si-c"><i class="ti ti-file-upload" aria-hidden="true"></i></div><span class="slbl">Subir mi propio texto para leer</span></div>
+  <div class="card cp" style="margin-bottom:14px">
+    <div class="alrt al-p" style="margin-bottom:10px"><i class="ti ti-info-circle" aria-hidden="true"></i><span>¿Tienes un texto tuyo? Súbelo aquí y la plataforma te lo leerá en voz alta.</span></div>
+    <div class="upzone" onclick="stuUpload()" role="button" tabindex="0" aria-label="Subir mi archivo de texto">
+      <i class="ti ti-file-plus" aria-hidden="true"></i>
+      <p>Haz clic o presiona Enter para subir tu archivo</p>
+      <small>TXT · PDF · DOCX</small>
+    </div>
+    <div id="stu-pw" style="display:none;margin-top:8px">
+      <div style="font-size:12px;color:#534AB7;margin-bottom:4px" id="stu-pl">Cargando tu archivo...</div>
+      <div class="pb"><div class="pf" id="stu-pf" style="width:0%;background:#1D9E75"></div></div>
+    </div>
+  </div>
+
+  <!-- MATERIALES DEL DOCENTE -->
+  <div class="shead"><div class="si si-p"><i class="ti ti-books" aria-hidden="true"></i></div><span class="slbl">Materiales de clase</span></div>
+
+  <div class="mat-stu" tabindex="0" role="article" aria-label="Guía del ciclo del agua — Ciencias naturales">
+    <div class="fi fi-pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i></div>
+    <div class="finfo">
+      <div class="fn">Guía del ciclo del agua</div>
+      <div class="fm">Ciencias naturales · "Aprenderás evaporación, condensación y precipitación."</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="listen-btn" onclick="openReader('Guía del ciclo del agua','Ciencias naturales. Guía del ciclo del agua. Había una vez una gotita llamada Lila que vivía en el mar. Un día el sol la calentó tanto que se convirtió en vapor y subió hasta las nubes. Allá arriba se reunió con miles de gotitas y juntas formaron una nube gris. Cuando la nube se llenó, Lila cayó como lluvia. Aterrizó en un río, viajó hasta el mar, y el ciclo comenzó otra vez. Ese proceso se llama ciclo del agua. Tiene tres etapas principales: evaporación, cuando el agua pasa de líquido a vapor por el calor. Condensación, cuando el vapor sube y se enfría formando gotitas y nubes. Y precipitación, cuando el agua cae de nuevo a la tierra como lluvia, nieve o granizo.')">
+        <i class="ti ti-volume" aria-hidden="true"></i>Leer en voz alta
+      </button>
+      <button class="upload-btn" aria-label="Descargar archivo"><i class="ti ti-download" aria-hidden="true"></i>Descargar</button>
+    </div>
+  </div>
+
+  <div class="mat-stu" tabindex="0" role="article" aria-label="Fracciones — Matemáticas">
+    <div class="fi fi-aud"><i class="ti ti-music" aria-hidden="true"></i></div>
+    <div class="finfo">
+      <div class="fn">Fracciones — audio explicativo</div>
+      <div class="fm">Matemáticas · "Aprende a dividir un entero en partes iguales."</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="listen-btn" onclick="openReader('Fracciones — audio explicativo','Matemáticas. Fracciones. Una fracción representa una parte de un todo. Por ejemplo, si tienes una pizza y la divides en 4 partes iguales y te comes 1, eso se escribe como un cuarto. El número de arriba se llama numerador, e indica cuántas partes tienes. El número de abajo se llama denominador, e indica en cuántas partes está dividido el todo. Si el numerador es igual al denominador, la fracción equivale a 1 entero. Por ejemplo, cuatro cuartos es igual a 1. Las fracciones sirven para medir, comparar cantidades y resolver problemas cotidianos.')">
+        <i class="ti ti-volume" aria-hidden="true"></i>Leer en voz alta
+      </button>
+      <button class="upload-btn" aria-label="Descargar"><i class="ti ti-download" aria-hidden="true"></i>Descargar</button>
+    </div>
+  </div>
+
+  <div class="mat-stu" tabindex="0" role="article" aria-label="La selva amazónica — Lenguaje">
+    <div class="fi fi-doc"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+    <div class="finfo">
+      <div class="fn">La selva amazónica — texto narrativo</div>
+      <div class="fm">Lenguaje · "Un recorrido por la selva más grande del mundo."</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="listen-btn" onclick="openReader('La selva amazónica','Lenguaje. La selva amazónica. La selva amazónica es el bosque tropical más grande del mundo y se extiende por nueve países de América del Sur, siendo Brasil el que alberga la mayor parte. Es hogar de millones de especies de plantas, animales e insectos, muchos de los cuales aún no han sido estudiados por la ciencia. El río Amazonas, que la atraviesa, es el más caudaloso del planeta y uno de los más largos. La selva cumple un papel fundamental en la regulación del clima global, pues absorbe grandes cantidades de dióxido de carbono y produce oxígeno, razón por la cual se le llama el pulmón del planeta. Hoy enfrenta grandes amenazas como la deforestación y el cambio climático.')">
+        <i class="ti ti-volume" aria-hidden="true"></i>Leer en voz alta
+      </button>
+      <button class="upload-btn" aria-label="Descargar"><i class="ti ti-download" aria-hidden="true"></i>Descargar</button>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- EVALUACIÓN PRÓXIMA -->
+  <div class="shead"><div class="si si-t"><i class="ti ti-list-check" aria-hidden="true"></i></div><span class="slbl">Próxima evaluación</span></div>
+  <div class="eval-stu">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+      <span style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Quiz del ciclo del agua</span>
+      <span class="bdg b-c"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i>20 de mayo</span>
+    </div>
+    <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:6px">Te evaluarán sobre estos temas:</div>
+    <div class="tema-pills">
+      <span class="bdg b-t">Evaporación</span>
+      <span class="bdg b-b">Condensación</span>
+      <span class="bdg b-p">Precipitación</span>
+      <span class="bdg b-a">Vocabulario clave</span>
+    </div>
+    <div class="eval-acts">
+      <button class="listen-btn" onclick="speak('Evaluación: Quiz del ciclo del agua. Fecha: 20 de mayo. Temáticas que se evaluarán: evaporación, condensación, precipitación y vocabulario clave como vapor, nube y lluvia. Formato: selección múltiple. Navega con la tecla Tab y responde con Enter.')">
+        <i class="ti ti-volume" aria-hidden="true"></i>Escuchar detalles
+      </button>
+      <button class="btn2" onclick="speak('Comenzando práctica. Pregunta 1. ¿Cómo se llama el proceso por el que el agua pasa de líquido a vapor? Opción A: evaporación. Opción B: condensación. Opción C: precipitación. Opción D: infiltración. Presiona la letra de tu respuesta.')">
+        <i class="ti ti-player-play" aria-hidden="true"></i>Practicar ahora
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="tst" role="status" aria-live="polite"><i class="ti ti-check" aria-hidden="true"></i><span id="tmsg"></span></div>
+</div>
+
+<script>
+let synth = window.speechSynthesis;
+let curUtter = null;
+let playing = false;
+let curText = '';
+let curRate = 1;
+let progInt = null;
+let progVal = 0;
+
+function vSwitch(v){
+  document.getElementById('v-doc').style.display = v==='doc'?'block':'none';
+  document.getElementById('v-stu').style.display = v==='stu'?'block':'none';
+  document.getElementById('vp-d').classList.toggle('on', v==='doc');
+  document.getElementById('vp-s').classList.toggle('on', v==='stu');
+  if(v==='doc') stopReader();
+}
+
+function tSwitch(btn, id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+
+function toast(msg){
+  const el=document.getElementById('tst');
+  document.getElementById('tmsg').textContent=msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3200);
+}
+
+function doUp(){
+  const w=document.getElementById('pw'), f=document.getElementById('pf'), l=document.getElementById('pl');
+  w.style.display='block'; let v=0;
+  const iv=setInterval(()=>{
+    v=Math.min(v+Math.random()*18,100);
+    f.style.width=Math.round(v)+'%';
+    if(v>=100){clearInterval(iv);l.textContent='Archivo listo para publicar';l.style.color='#1D9E75';toast('Archivo cargado correctamente');}
+  },180);
+}
+
+function addMat(){
+  const nom=document.getElementById('mn').value.trim()||'Nuevo material';
+  const area=document.getElementById('ma').value;
+  const fl=document.getElementById('flist');
+  const d=document.createElement('div'); d.className='frow';
+  d.innerHTML=`<div class="fi fi-doc"><i class="ti ti-file-text" aria-hidden="true"></i></div><div class="finfo"><div class="fn">${nom}</div><div class="fm">${area} · publicado ahora</div></div><span class="bdg b-t">Activo</span><button class="ibtn" aria-label="Eliminar"><i class="ti ti-trash"></i></button>`;
+  fl.prepend(d);
+  document.getElementById('mn').value='';
+  document.getElementById('md').value='';
+  document.getElementById('pw').style.display='none';
+  toast('Material publicado exitosamente');
+}
+
+let qn=3;
+function addQ(){
+  const l=document.getElementById('ql');
+  const d=document.createElement('div'); d.className='qcard';
+  d.innerHTML=`<div class="qn">Pregunta ${qn}</div><input type="text" placeholder="Escribe la pregunta..." style="font-size:13px;margin-bottom:8px;width:100%"><div class="ogrid"><input type="text" placeholder="A. Correcta" style="font-size:12px"><input type="text" placeholder="B." style="font-size:12px"><input type="text" placeholder="C." style="font-size:12px"><input type="text" placeholder="D." style="font-size:12px"></div>`;
+  l.appendChild(d); qn++; toast('Pregunta agregada');
+}
+
+function stuUpload(){
+  const w=document.getElementById('stu-pw'), f=document.getElementById('stu-pf'), l=document.getElementById('stu-pl');
+  w.style.display='block'; let v=0;
+  const iv=setInterval(()=>{
+    v=Math.min(v+Math.random()*20,100);
+    f.style.width=Math.round(v)+'%';
+    if(v>=100){
+      clearInterval(iv);
+      l.textContent='Archivo cargado. Abriendo lector...';
+      l.style.color='#1D9E75';
+      setTimeout(()=>{
+        openReader('Mi archivo de texto','Este es el texto que subiste. La plataforma puede leer cualquier documento de texto plano, archivo PDF o Word que subas aquí. El lector de pantalla irá palabra por palabra para que puedas seguir el contenido a tu ritmo. Puedes pausar en cualquier momento y ajustar la velocidad según lo necesites. Cuando termines, presiona Cerrar para volver a la pantalla principal.');
+        w.style.display='none'; f.style.width='0%'; l.textContent='Cargando tu archivo...'; l.style.color='#534AB7';
+      },800);
+    }
+  },160);
+}
+
+function openReader(title, text){
+  curText = text;
+  document.getElementById('reader-title-txt').textContent = title;
+  document.getElementById('reader-text-body').textContent = text;
+  const box = document.getElementById('reader-box');
+  box.style.display = 'block';
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  stopSynth();
+  playing = false;
+  document.getElementById('rc-icon').className='ti ti-player-play';
+  document.getElementById('rc-play-btn').classList.remove('playing');
+  document.getElementById('rc-word-lbl').textContent = 'Presiona reproducir para comenzar';
+  document.getElementById('rc-fill').style.width='0%';
+  clearInterval(progInt); progVal=0;
+  setTimeout(()=>startPlay(), 400);
+}
+
+function startPlay(){
+  if(!synth) return;
+  synth.cancel();
+  curUtter = new SpeechSynthesisUtterance(curText);
+  curUtter.lang='es-ES';
+  curUtter.rate=curRate;
+  playing=true;
+  document.getElementById('rc-icon').className='ti ti-player-pause';
+  document.getElementById('rc-play-btn').classList.add('playing');
+  const words = curText.split(' ');
+  let wi=0;
+  curUtter.onboundary = e=>{
+    if(e.name==='word'){
+      wi = Math.min(wi+1, words.length);
+      document.getElementById('rc-word-lbl').textContent = 'Leyendo: ' + (words[wi]||'');
+      progVal = Math.round((wi/words.length)*100);
+      document.getElementById('rc-fill').style.width = progVal+'%';
+    }
+  };
+  curUtter.onend = ()=>{
+    playing=false;
+    document.getElementById('rc-icon').className='ti ti-player-play';
+    document.getElementById('rc-play-btn').classList.remove('playing');
+    document.getElementById('rc-word-lbl').textContent='Lectura completada';
+    document.getElementById('rc-fill').style.width='100%';
+  };
+  synth.speak(curUtter);
+}
+
+function togglePlay(){
+  if(!synth) return;
+  if(playing){
+    synth.pause();
+    playing=false;
+    document.getElementById('rc-icon').className='ti ti-player-play';
+    document.getElementById('rc-play-btn').classList.remove('playing');
+  } else {
+    if(synth.paused){
+      synth.resume();
+    } else {
+      startPlay();
+    }
+    playing=true;
+    document.getElementById('rc-icon').className='ti ti-player-pause';
+    document.getElementById('rc-play-btn').classList.add('playing');
+  }
+}
+
+function stopSynth(){
+  if(synth) synth.cancel();
+  playing=false;
+}
+
+function stopReader(){
+  stopSynth();
+  document.getElementById('reader-box').style.display='none';
+  document.getElementById('rc-fill').style.width='0%';
+  document.getElementById('rc-word-lbl').textContent='Presiona reproducir para comenzar';
+  document.getElementById('rc-icon').className='ti ti-player-play';
+  document.getElementById('rc-play-btn').classList.remove('playing');
+  clearInterval(progInt); progVal=0;
+}
+
+function setSpd(r,btn){
+  curRate=r;
+  document.querySelectorAll('.spd').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  if(playing){ stopSynth(); startPlay(); }
+}
+
+function speak(t){
+  if(!synth) return;
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='es-ES'; u.rate=curRate;
+  synth.speak(u);
+}
+</script>
